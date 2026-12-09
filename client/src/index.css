@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #1C1917;
+    background-color: #FDFBF7;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom subtle atelier scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F8F5EE;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D4C7B5;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9E8E7A;
+  }
+}
+
+@layer utilities {
+  /* Navigation Glass System */
+  .nav-glass-container {
+    background-color: rgba(35, 27, 21, 0.03);
+    border: 1px solid rgba(35, 27, 21, 0.08);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .nav-glass-item {
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: #57534E;
+    transition: all 180ms ease-out;
+  }
+
+  .nav-glass-item:hover:not(.nav-glass-item-active) {
+    background-color: rgba(239, 233, 223, 0.85);
+    border-color: rgba(212, 199, 181, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #1C1917;
+    box-shadow: 0 2px 8px -1px rgba(35, 27, 21, 0.06);
+  }
+
+  .nav-glass-item-active {
+    background-color: rgba(103, 6, 38, 0.10);
+    border-color: rgba(103, 6, 38, 0.30);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #670626;
+    font-weight: 600;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 2px 6px -1px rgba(103, 6, 38, 0.08);
+  }
+
+  .nav-glass-item-active:hover {
+    background-color: rgba(103, 6, 38, 0.14);
+    border-color: rgba(103, 6, 38, 0.40);
+  }
+
+  .nav-glass-mobile-dock {
+    background-color: rgba(253, 251, 247, 0.92);
+    border: 1px solid rgba(212, 199, 181, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px -4px rgba(35, 27, 21, 0.10);
+  }
+
+  /* Frosted glass backdrop utilities */
+  .atelier-glass-subtle {
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(234, 227, 219, 0.6);
+  }
+
+  .atelier-glass-hover:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px -4px rgba(103, 6, 38, 0.08), 0 4px 12px 0 rgba(35, 27, 21, 0.04);
+  }
+
+  .atelier-glass-active {
+    background-color: rgba(103, 6, 38, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(103, 6, 38, 0.22);
+  }
+
+  /* Warm translucent glass search input surface aligned with nav-glass-container */
+  .atelier-glass-search {
+    background-color: rgba(253, 251, 247, 0.72);
+    border: 1px solid rgba(212, 199, 181, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px -2px rgba(35, 27, 21, 0.04);
+    transition: background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .atelier-glass-search:hover {
+    background-color: rgba(248, 245, 238, 0.88);
+    border-color: rgba(158, 142, 122, 0.55);
+  }
+
+  .atelier-glass-search:focus-within {
+    background-color: rgba(253, 251, 247, 0.94);
+    border-color: rgba(103, 6, 38, 0.35);
+    box-shadow: 0 4px 16px -3px rgba(103, 6, 38, 0.08), 0 0 0 2px rgba(103, 6, 38, 0.14);
+  }
+
+  /* Basting stitch divider */
+  .atelier-basting-divider {
+    background-image: linear-gradient(to right, #D4C7B5 60%, transparent 40%);
+    background-size: 10px 1px;
+    background-repeat: repeat-x;
+  }
+}
+
