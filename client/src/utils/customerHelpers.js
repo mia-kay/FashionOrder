@@ -97,3 +97,33 @@ export function filterOrdersForCustomer(orders, customerId) {
     return ref != null && String(ref) === targetId;
   });
 }
+
+export function filterCustomersByQuery(customers, query) {
+  if (!Array.isArray(customers)) return [];
+  const trimmed = String(query ?? '').trim().toLowerCase();
+  if (!trimmed) return customers;
+
+  const queryDigits = trimmed.replace(/\D/g, '');
+  const hasLetters = /[a-z]/i.test(trimmed);
+
+  return customers.filter((customer) => {
+    if (!customer) return false;
+    const name = String(customer.name || '').toLowerCase();
+    const phone = String(customer.phone || '').toLowerCase();
+    if (name.includes(trimmed) || phone.includes(trimmed)) {
+      return true;
+    }
+    if (!hasLetters && queryDigits.length > 0) {
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (phoneDigits.includes(queryDigits)) {
+        return true;
+      }
+    }
+    return false;
+  });
+}
+
+export function getCustomerOptionLabel(customer) {
+  if (!customer) return '';
+  return customer.phone ? `${customer.name} • ${customer.phone}` : String(customer.name || '');
+}

@@ -15,6 +15,8 @@ import {
   validateCustomerForm,
   buildCustomerPayload,
   filterOrdersForCustomer,
+  filterCustomersByQuery,
+  getCustomerOptionLabel,
 } from '../src/utils/customerHelpers.js';
 
 let total = 0;
@@ -133,6 +135,53 @@ test('filterOrdersForCustomer matches populated customer objects and raw ID stri
   );
   assert.deepStrictEqual(filterOrdersForCustomer(orders, ''), []);
   assert.deepStrictEqual(filterOrdersForCustomer(null, 'c1'), []);
+});
+
+test('filterCustomersByQuery matches customer name and phone number case-insensitively', () => {
+  const customers = [
+    { _id: 'c1', name: 'Ama Mensah', phone: '024-555-0101', email: 'ama@example.com' },
+    { _id: 'c2', name: 'Ama Owusu', phone: '+233 20 888 1234', email: '' },
+    { _id: 'c3', name: 'Kofi Boateng', phone: '055 999 4411', email: 'kofi@example.com' },
+  ];
+
+  assert.strictEqual(filterCustomersByQuery(customers, '').length, 3);
+  assert.strictEqual(filterCustomersByQuery(customers, '   ').length, 3);
+
+  const byFirstName = filterCustomersByQuery(customers, 'ama');
+  assert.deepStrictEqual(
+    byFirstName.map((c) => c._id),
+    ['c1', 'c2']
+  );
+
+  const byFullName = filterCustomersByQuery(customers, '  AMA OWUSU ');
+  assert.deepStrictEqual(
+    byFullName.map((c) => c._id),
+    ['c2']
+  );
+
+  const byPhone = filterCustomersByQuery(customers, '888');
+  assert.deepStrictEqual(
+    byPhone.map((c) => c._id),
+    ['c2']
+  );
+
+  const byDigitsOnly = filterCustomersByQuery(customers, '0245550101');
+  assert.deepStrictEqual(
+    byDigitsOnly.map((c) => c._id),
+    ['c1']
+  );
+
+  assert.deepStrictEqual(filterCustomersByQuery(customers, 'Nonexistent'), []);
+  assert.deepStrictEqual(filterCustomersByQuery(null, 'ama'), []);
+});
+
+test('getCustomerOptionLabel formats customer name and optional phone cleanly', () => {
+  assert.strictEqual(
+    getCustomerOptionLabel({ name: 'Ama Mensah', phone: '024-555-0101' }),
+    'Ama Mensah • 024-555-0101'
+  );
+  assert.strictEqual(getCustomerOptionLabel({ name: 'Ama Mensah' }), 'Ama Mensah');
+  assert.strictEqual(getCustomerOptionLabel(null), '');
 });
 
 console.log(`\n--- Summary: ${passed}/${total} tests passed ---\n`);

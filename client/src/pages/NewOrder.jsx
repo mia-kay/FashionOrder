@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, useNavigate, useSearchParams } from 'react-router-dom';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
+import CustomerSearchSelect from '../components/customers/CustomerSearchSelect';
 import GarmentFormSection from '../components/orders/GarmentFormSection';
 import { customerService } from '../services/customerService';
 import { orderService } from '../services/orderService';
@@ -209,22 +210,14 @@ export default function NewOrder() {
               </h2>
             </div>
 
-            <label className="block text-sm font-medium text-atelier-espresso">
-              Select Customer *
-              <select
-                required
-                value={primaryCustomerId}
-                onChange={(e) => setPrimaryCustomerId(e.target.value)}
-                className="w-full p-3 rounded-xl border border-atelier-taupe/40 mt-1 bg-white focus:outline-none focus:ring-2 focus:ring-atelier-burgundy/30 text-atelier-espresso"
-              >
-                <option value="">Choose a customer profile</option>
-                {customers.map((c) => (
-                  <option key={c._id} value={c._id}>
-                    {c.name} &bull; {c.phone}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <CustomerSearchSelect
+              customers={customers}
+              value={primaryCustomerId}
+              onChange={setPrimaryCustomerId}
+              label="Select Customer *"
+              placeholder="Type customer name or phone number..."
+              required
+            />
 
             {customers.length === 0 && (
               <p className="text-xs text-atelier-burgundy">

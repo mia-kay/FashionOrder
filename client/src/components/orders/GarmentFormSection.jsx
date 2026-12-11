@@ -1,5 +1,6 @@
 import React from 'react';
 import Card from '../common/Card';
+import CustomerSearchSelect from '../customers/CustomerSearchSelect';
 import { PRODUCTION_STATUSES } from '../../utils/formatters';
 import { STANDARD_MEASUREMENT_FIELDS } from '../../utils/customerHelpers';
 import { GARMENT_CATEGORIES } from '../../utils/orderHelpers';
@@ -132,22 +133,17 @@ export default function GarmentFormSection({
           </div>
 
           {item.recipientMode === 'customer' && (
-            <label className="block text-sm font-medium text-atelier-espresso pt-1">
-              Select Recipient Customer *
-              <select
-                required
+            <div className="pt-1">
+              <CustomerSearchSelect
+                customers={customers}
                 value={item.customerId}
-                onChange={(e) => updateItem({ customerId: e.target.value })}
-                className="w-full p-2.5 rounded-lg border border-atelier-taupe/40 mt-1 bg-white text-sm text-atelier-espresso focus:outline-none focus:ring-2 focus:ring-atelier-burgundy/30"
-              >
-                <option value="">Choose a customer profile</option>
-                {customers.map((c) => (
-                  <option key={c._id} value={c._id}>
-                    {c.name} &bull; {c.phone}
-                  </option>
-                ))}
-              </select>
-            </label>
+                onChange={(customerId) => updateItem({ customerId })}
+                label="Select Recipient Customer *"
+                placeholder="Type recipient name or phone..."
+                required
+                compact
+              />
+            </div>
           )}
 
           {item.recipientMode === 'recipient' && (
