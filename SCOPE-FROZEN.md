@@ -7,6 +7,7 @@ A digital workspace for independent dressmakers and tailors to organise customer
 Customer → Garment Order / Customer Request → Production → Completion
 
 ## Sections
+**Signup/signin** User account creation and sign in
 - **Dashboard:** Simple overview of active garments, customer count, completed orders, and production stages.
 - **Customers:** Independent customer profiles, contact details, current standard and custom measurements (with independent units), customer/measurement notes, and linked orders/requests.
 - **Orders:** Garment order details (`FO-XXXX`), garment type/specifications, fabric details, design references, dates (editable `orderDate`, optional `fittingDate`, delivery `deadline`), manual status, order-specific measurement snapshot, and append-only specification-change history.
@@ -37,6 +38,3 @@ Statuses are manually controlled per individual garment order.
 
 ## Excluded
 AI, hours/capacity planning, working-day settings, finance/invoicing, inventory, team/payroll, customer portal, integrations, notifications, calendar, pattern drafting, and cutting optimisation.
-
-## Security Caveat
-Authentication and ownership isolation are not yet implemented. Real customer information should not be stored until security is addressed.
